@@ -1,0 +1,690 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+
+const stats = [
+  { value: '500+', label: 'Brands Served' },
+  { value: '10M+', label: 'Units Produced' },
+  { value: '15+', label: 'Years Experience' },
+  { value: '48hr', label: 'Sample Turnaround' },
+];
+
+const products = [
+  { label: 'Custom Apparel', badge: 'Popular' },
+  { label: 'Corporate Merch', badge: null },
+  { label: 'Branded Packaging', badge: 'New' },
+  { label: 'Promotional Items', badge: null },
+];
+
+const process = [
+  {
+    step: '01',
+    title: 'Design & Brief',
+    desc: 'Share your artwork, brand guidelines or just an idea. Our team works with you to nail every detail.',
+  },
+  {
+    step: '02',
+    title: 'Sampling',
+    desc: 'We produce a physical sample in 48 hours so you can feel and approve the quality before full production.',
+  },
+  {
+    step: '03',
+    title: 'Production',
+    desc: 'State-of-the-art printing, embroidery and finishing facilities ensure every unit matches the approved sample.',
+  },
+  {
+    step: '04',
+    title: 'Delivery',
+    desc: 'Packed, quality-checked, and shipped directly to your door — or drop-shipped to your customers.',
+  },
+];
+---
+
+<Layout>
+  <Nav />
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <span class="eyebrow">Custom Manufacturing</span>
+          <h1>
+            Where Ideas<br />
+            <em>Become Products</em>
+          </h1>
+          <p class="hero-desc">
+            Ink Labs crafts premium custom apparel, merchandise and branded goods
+            for startups, enterprises and everyone in between. From sample to shipment — we handle it all.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Start a Project</a>
+            <a href="#products" class="btn btn-ghost">See Our Work</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-grid">
+            <ImagePlaceholder label="Apparel" aspect="3/4" badge="New" class="hero-card-tall" />
+            <div class="hero-grid-right">
+              <ImagePlaceholder label="Merch" aspect="1/1" />
+              <ImagePlaceholder label="Packaging" aspect="1/1" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="container">
+      <ul class="stats-list">
+        {stats.map(s => (
+          <li class="stat-item">
+            <span class="stat-value">{s.value}</span>
+            <span class="stat-label">{s.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">What We Make</span>
+        <h2>Products Built<br />to Impress</h2>
+        <p class="section-desc">
+          From a single sample to large-scale production runs, every item is manufactured with the same obsession for quality.
+        </p>
+      </div>
+      <div class="products-grid">
+        {products.map(p => (
+          <ImagePlaceholder
+            label={p.label}
+            aspect="4/3"
+            badge={p.badge ?? undefined}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-visual">
+          <ImagePlaceholder label="Our Facility" aspect="4/5" badge="Est. 2010" />
+        </div>
+        <div class="about-text">
+          <span class="eyebrow">About Ink Labs</span>
+          <h2>Precision at Every Step</h2>
+          <p>
+            We started Ink Labs with one belief: great products start with great manufacturing. Too many brands compromise on quality because the right partner was hard to find.
+          </p>
+          <p>
+            Today, we work with over 500 brands across India and globally — handling everything from concept sampling to bulk fulfillment. Our in-house team of designers, production specialists and quality managers ensures your products arrive exactly as you imagined.
+          </p>
+          <ul class="about-pillars">
+            <li>
+              <span class="pillar-icon">◆</span>
+              <div>
+                <strong>Zero Compromise Quality</strong>
+                <span>Every batch is QC-checked before it leaves our facility.</span>
+              </div>
+            </li>
+            <li>
+              <span class="pillar-icon">◆</span>
+              <div>
+                <strong>Low Minimums</strong>
+                <span>Start with as few as 50 units. Scale up when you're ready.</span>
+              </div>
+            </li>
+            <li>
+              <span class="pillar-icon">◆</span>
+              <div>
+                <strong>End-to-End Service</strong>
+                <span>Design, sampling, production, packing and delivery — all in one place.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section process-section" id="process">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">How It Works</span>
+        <h2>Simple Process,<br />Exceptional Results</h2>
+      </div>
+      <div class="process-grid">
+        {process.map(step => (
+          <div class="process-card">
+            <span class="process-step">{step.step}</span>
+            <h3>{step.title}</h3>
+            <p>{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-visual">
+          <ImagePlaceholder label="Your Brand" aspect="1/1" badge="Let's Build" />
+        </div>
+        <div class="cta-text">
+          <h2>Ready to Bring Your Brand to Life?</h2>
+          <p>Tell us about your project and get a custom quote within 24 hours.</p>
+          <form class="cta-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="b6155bd5-5c2f-47cf-a4aa-a6ca02a7cbf8" />
+            <input type="hidden" name="subject" value="New Enquiry — Ink Labs" />
+            <input type="hidden" name="from_name" value="Ink Labs Website" />
+            <input type="hidden" name="redirect" value="https://web3forms.com/success" />
+            <div class="form-row">
+              <input type="text" name="name" placeholder="Your name" required />
+              <input type="email" name="email" placeholder="Email address" required />
+            </div>
+            <input type="text" name="company" placeholder="Company / Brand name" />
+            <textarea name="message" placeholder="Tell us about your project — product type, quantities, timeline..." rows="4" required></textarea>
+            <button type="submit" class="btn btn-primary btn-full">Send Enquiry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/inklabs-logo.png" alt="Ink Labs" width="80" />
+        <p>Custom manufacturing for brands that demand quality.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <span class="footer-heading">Company</span>
+          <a href="#about">About</a>
+          <a href="#process">Process</a>
+          <a href="#products">Products</a>
+        </div>
+        <div class="footer-col">
+          <span class="footer-heading">Contact</span>
+          <a href="mailto:hello@theinklabs.com">hello@theinklabs.com</a>
+          <a href="https://www.theinklabs.com" target="_blank" rel="noopener">theinklabs.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© {new Date().getFullYear()} Ink Labs. All rights reserved.</span>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  /* ── Hero ── */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 7rem 0 5rem;
+    background: var(--white);
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-text h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-text h1 em {
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .hero-desc {
+    font-size: 1.0625rem;
+    color: var(--muted);
+    max-width: 460px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 0.75rem;
+  }
+
+  .hero-grid-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.75rem 1.75rem;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .btn-primary:hover {
+    background: var(--dark);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--black);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    background: var(--card-bg);
+  }
+
+  .btn-full {
+    width: 100%;
+  }
+
+  /* ── Stats ── */
+  .stats {
+    background: var(--card-bg);
+    padding: 3rem 0;
+  }
+
+  .stats-list {
+    display: flex;
+    list-style: none;
+    justify-content: space-around;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .stat-value {
+    font-family: var(--font-serif);
+    font-size: 2.25rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+  }
+
+  .stat-label {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── Sections ── */
+  .section {
+    padding: 6rem 0;
+  }
+
+  .section-header {
+    max-width: 600px;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-header h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── Products Grid ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  /* ── About ── */
+  .about-section {
+    background: var(--white);
+  }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-text h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .about-pillars {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .about-pillars li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .pillar-icon {
+    font-size: 0.5rem;
+    margin-top: 0.35rem;
+    color: var(--lime);
+    background: var(--black);
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .about-pillars strong {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+
+  .about-pillars span {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── Process ── */
+  .process-section {
+    background: var(--card-bg);
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .process-card {
+    background: var(--white);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .process-step {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-family: var(--font-sans);
+  }
+
+  .process-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  .process-card p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── CTA / Contact ── */
+  .cta-section {
+    padding: 6rem 0;
+    background: var(--white);
+  }
+
+  .cta-inner {
+    display: grid;
+    grid-template-columns: 0.6fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .cta-text h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .cta-text > p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    margin-bottom: 2rem;
+  }
+
+  .cta-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.875rem;
+  }
+
+  .cta-form input,
+  .cta-form textarea {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--black);
+    background: var(--card-bg);
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    padding: 0.875rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .cta-form input::placeholder,
+  .cta-form textarea::placeholder {
+    color: var(--muted);
+  }
+
+  .cta-form input:focus,
+  .cta-form textarea:focus {
+    border-color: rgba(0,0,0,0.2);
+  }
+
+  /* ── Footer ── */
+  .footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 4rem 0 2rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 4rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 280px;
+  }
+
+  .footer-brand img {
+    filter: invert(1);
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .footer-brand p {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.65;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .footer-heading {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 0.25rem;
+  }
+
+  .footer-col a {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.65);
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover {
+    color: var(--white);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem;
+    font-size: 0.8125rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    .process-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-content {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .hero {
+      padding-top: 6rem;
+    }
+
+    .about-inner,
+    .cta-inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .process-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
